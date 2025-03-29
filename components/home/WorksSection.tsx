@@ -1,0 +1,152 @@
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { useState } from "react";
+import Link from "next/link";
+
+type WorkCategory = "All" | "UI" | "UX" | "Web Design";
+
+interface Work {
+  id: number;
+  title: string;
+  image: string;
+  category: WorkCategory[];
+  link?: string;
+}
+
+const works: Work[] = [
+  {
+    id: 1,
+    title: "UX/UI Design Learning Platform",
+    image: "/works/test.png",
+    category: ["UI", "UX", "Web Design"],
+    link: "https://example.com/ux-learning"
+  },
+  {
+    id: 2,
+    title: "Web Development Course Platform",
+    image: "/works/test.png",
+    category: ["Web Design", "UI"],
+    link: "https://example.com/web-course"
+  },
+  {
+    id: 3,
+    title: "Mobile App Design",
+    image: "/works/test.png",
+    category: ["UI", "UX"],
+    link: "https://example.com/mobile-app"
+  },
+];
+
+const categories: WorkCategory[] = ["All", "UI", "UX", "Web Design"];
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: 20 },
+  transition: { duration: 0.4 },
+};
+
+export const WorksSection = () => {
+  const [activeCategory, setActiveCategory] = useState<WorkCategory>("All");
+
+  const filteredWorks = works.filter((work) =>
+    activeCategory === "All" ? true : work.category.includes(activeCategory)
+  );
+
+  return (
+    <section>
+      {/* Section Title */}
+      <motion.h3 
+        className="text-sm font-light mb-8 flex items-center"
+        variants={fadeInUp}
+      >
+        RECENT WORKS
+        <span className="ml-2 inline-block w-5 h-5 relative">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="w-full h-full"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="8"
+              stroke="#219C90"
+              strokeWidth="2"
+              className="opacity-40"
+            />
+            <path
+              d="M12 8v4l3 3"
+              stroke="#219C90"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </motion.h3>
+
+      {/* Filter Categories */}
+      <motion.div className="flex flex-wrap gap-4 mb-12" variants={fadeInUp}>
+        {categories.map((category) => (
+          <button
+            key={category}
+            onClick={() => setActiveCategory(category)}
+            className={`px-3 py-1 md:px-6 md:py-2 rounded-full text-sm transition-all duration-300 ${
+              activeCategory === category
+                ? "bg-[#219C90] text-white"
+                : "bg-[#0a0a0a] text-gray-400 hover:border-[#219C90]/40 border border-white/10"
+            }`}
+          >
+            {category}
+          </button>
+        ))}
+      </motion.div>
+
+      {/* Works Grid */}
+      <motion.div
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        variants={fadeInUp}
+      >
+        {filteredWorks.map((work) => (
+          <Link 
+            href={work.link || "#"} 
+            key={work.id}
+            target="_blank"
+            className="block"
+          >
+            <motion.div
+              className="group relative bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#219C90]/40"
+              variants={fadeInUp}
+              layout
+            >
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image
+                  src={work.image}
+                  alt={work.title}
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-black/50" />
+              </div>
+              <div className="p-6">
+                <h3 className="text-white text-lg font-light mb-3">{work.title}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {work.category.map((cat) => (
+                    <span
+                      key={cat}
+                      className="text-xs text-[#219C90] bg-[#219C90]/10 px-3 py-1 rounded-full"
+                    >
+                      {cat}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          </Link>
+        ))}
+      </motion.div>
+    </section>
+  );
+};
