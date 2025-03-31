@@ -8,7 +8,7 @@ import AnimatedCounter from "@/components/animation/AnimatedCounter";
 const staggerContainer = {
   animate: {
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.4,
     },
   },
 };
@@ -86,7 +86,7 @@ export const AchivementSection = () => {
         variants={{
           animate: {
             transition: {
-              staggerChildren: 0.4,
+              staggerChildren: 0.2,
             },
           },
         }}

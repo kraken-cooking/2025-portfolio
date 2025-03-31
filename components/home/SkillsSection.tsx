@@ -148,7 +148,7 @@ export const SkillsSection = () => {
           variants={{
             animate: {
               transition: {
-                staggerChildren: 0.1,
+                staggerChildren: 0.4,
               },
             },
           }}

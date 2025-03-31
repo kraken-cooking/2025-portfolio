@@ -41,29 +41,23 @@ const works: Work[] = [
 const categories: WorkCategory[] = ["All", "UI", "UX", "Web Design"];
 
 const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 40 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6 },
 };
 
 const AnimatedListItem = ({ children }: { children: ReactNode }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, {
-    once: true,
-    amount: 0.2,
-    margin: "-100px",
-  } as UseInViewOptions);
+ 
 
   return (
-    <div className="group relative bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#219C90]">
       <motion.div
-        ref={ref}
         variants={fadeInUp}
-        animate={isInView ? "animate" : "initial"}
       >
+            <div className="group relative bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#219C90]">
+
         {children}
+        </div>
       </motion.div>
-    </div>
   );
 };
 
@@ -140,7 +134,17 @@ export const WorksSection = () => {
         </motion.div>
 
         {/* Works Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true }}
+        variants={{
+          animate: {
+            transition: {
+              staggerChildren: 0.2,
+            },
+          },
+        }}>
           {filteredWorks.map((work) => (
             <AnimatedListItem key={work.id}>
               <Link href={work.link || "#"} target="_blank" className="block">
@@ -172,7 +176,7 @@ export const WorksSection = () => {
               </Link>
             </AnimatedListItem>
           ))}
-        </div>
+        </motion.div>
       </motion.div>
     </section>
   );
