@@ -4,7 +4,7 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import { ReactNode } from "react";
 
-type WorkCategory = "All" | "UI" | "UX" | "Web Design";
+type WorkCategory = "All" | "WEB" | "MOBILE" | "TOOLS";
 
 interface Work {
   id: number;
@@ -17,28 +17,35 @@ interface Work {
 const works: Work[] = [
   {
     id: 1,
-    title: "UX/UI Design Learning Platform",
-    image: "/works/test.png",
-    category: ["UI", "UX", "Web Design"],
-    link: "https://example.com/ux-learning",
+    title: "E-commerce Platform",
+    image: "/works/ecommerce.webp",
+    category: ["WEB"],
+    link: "https://example.com/ecommerce",
   },
   {
     id: 2,
-    title: "Web Development Course Platform",
-    image: "/works/test.png",
-    category: ["Web Design", "UI"],
-    link: "https://example.com/web-course",
+    title: "Portfolio Website",
+    image: "/works/portfolio.webp",
+    category: ["WEB"],
+    link: "https://example.com/portfolio",
   },
   {
     id: 3,
-    title: "Mobile App Design",
-    image: "/works/test.png",
-    category: ["UI", "UX"],
-    link: "https://example.com/mobile-app",
+    title: "Fitness Tracking App",
+    image: "/works/fitness-app.webp",
+    category: ["MOBILE"],
+    link: "https://example.com/fitness-app",
+  },
+  {
+    id: 4,
+    title: "Food Delivery App",
+    image: "/works/food-delivery.webp",
+    category: ["MOBILE"],
+    link: "https://example.com/food-delivery",
   },
 ];
 
-const categories: WorkCategory[] = ["All", "UI", "UX", "Web Design"];
+const categories: WorkCategory[] = ["All", "WEB", "MOBILE", "TOOLS"];
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -47,17 +54,12 @@ const fadeInUp = {
 };
 
 const AnimatedListItem = ({ children }: { children: ReactNode }) => {
- 
-
   return (
-      <motion.div
-        variants={fadeInUp}
-      >
-            <div className="group relative bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#219C90]">
-
+    <motion.div variants={fadeInUp}>
+      <div className="group relative bg-[#0a0a0a] border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-[#219C90]">
         {children}
-        </div>
-      </motion.div>
+      </div>
+    </motion.div>
   );
 };
 
@@ -134,17 +136,19 @@ export const WorksSection = () => {
         </motion.div>
 
         {/* Works Grid */}
-        <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        initial="initial"
-        whileInView="animate"
-        viewport={{ once: true }}
-        variants={{
-          animate: {
-            transition: {
-              staggerChildren: 0.2,
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true }}
+          variants={{
+            animate: {
+              transition: {
+                staggerChildren: 0.2,
+              },
             },
-          },
-        }}>
+          }}
+        >
           {filteredWorks.map((work) => (
             <AnimatedListItem key={work.id}>
               <Link href={work.link || "#"} target="_blank" className="block">

@@ -76,7 +76,7 @@ const AnimatedAchievement = ({
   );
 };
 
-export const AchivementSection = () => {
+export const AchievementSection = () => {
   return (
     <section>
       <motion.div

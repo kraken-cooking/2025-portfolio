@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 import { WorksSection } from "@/components/home/WorksSection";
-import { AchivementSection } from "@/components/home/AchievementSection";
+import { AchievementSection } from "@/components/home/AchievementSection";
 import HighlightTextOnScroll from "@/components/animation/HighlightTextOnScroll";
 import { SkillsSection } from "@/components/home/SkillsSection";
 import { FooterSection } from "@/components/home/FooterSection";
@@ -69,8 +69,8 @@ const Page = () => {
         </motion.div>
       </motion.div>
 
-      <div className="max-w-7xl px-2 md:px-4">
-        <AchivementSection />
+      <div className="max-w-7xl px-2 md:px-4 mx-auto">
+        <AchievementSection />
 
         <WorksSection />
 
